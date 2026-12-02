@@ -35,13 +35,18 @@
   <link rel="stylesheet" href="/css/style.css" />
 
   <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-G4FJJNMSY2"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-G4FJJNMSY2');
   </script>
+
+  <% if (typeof isEmbed === 'undefined' || !isEmbed) { %>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9811647185557408" crossorigin="anonymous"></script>
+  <% } %>
 
   <!-- Primary Organization & WebSite Search Schema (115+ Indexed Keywords) -->
   <script type="application/ld+json">
