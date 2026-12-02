@@ -1,24 +1,74 @@
-</main>
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand-block">
-        <div class="footer-title-row">
-          <strong>TradeMathTools.com</strong>
-          <a href="https://www.writeyouremail.com/glent" target="_blank" rel="noopener" class="glent-badge">
-            A Product of Glent Global Enterprises ↗
-          </a>
+<% const embedMode = (typeof isEmbed !== 'undefined' && isEmbed); %>
+
+    <% if (typeof tool !== 'undefined' && !embedMode) { %>
+      <!-- Free Embeddable Iframe Widget Snippet (Backlink Generator) -->
+      <section class="embed-widget-card">
+        <div class="section-header-row" style="margin-bottom: 10px;">
+          <div>
+            <span class="badge">FREE BLOGGER & WEBMASTER WIDGET</span>
+            <h3 style="font-size: 1.15rem; margin-top: 8px;">Embed <%= tool.title %> on Your Site</h3>
+            <p class="muted" style="margin-top: 2px;">Copy and paste this responsive HTML snippet into WordPress, Webflow, Notion, or any trading blog.</p>
+          </div>
+          <button type="button" id="copyEmbedCodeBtn" class="glent-cta-pill" style="border: none; cursor: pointer;">
+            📋 COPY EMBED CODE
+          </button>
         </div>
-        <p class="muted">Fast, zero-login mathematical utilities for disciplined traders. All calculations are for educational purposes only.</p>
-        <p class="copyright-line">&copy; <%= new Date().getFullYear() %> Glent Global Enterprises. All rights reserved.</p>
-      </div>
-      <div class="footer-links">
-        <a href="/about">About</a>
-        <a href="/disclaimer">Financial Disclaimer</a>
-        <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/contact">Contact</a>
-      </div>
+
+        <textarea id="embedCodeTextarea" readonly rows="3" class="embed-code-box"><iframe src="<%= domain %>/<%= tool.slug %>?embed=1" width="100%" height="580" frameborder="0" style="border:1px solid #222;border-radius:16px;" loading="lazy"></iframe><p style="font-size:12px;margin-top:6px;">Powered by <a href="<%= domain %>/<%= tool.slug %>" target="_blank" rel="noopener">TradeMathTools.com</a> — Glent Global Enterprises</p></textarea>
+        <span id="embedCopyStatus" class="muted" style="display: inline-block; margin-top: 6px; color: var(--ios-green);"></span>
+      </section>
+    <% } %>
+  </main>
+
+  <% if (embedMode) { %>
+    <div style="text-align: center; padding: 14px; font-size: 0.78rem; color: var(--text-secondary);">
+      Powered by <a href="<%= domain %><%= currentPath %>" target="_blank" rel="noopener" style="color: var(--ios-green); font-weight: 700; text-decoration: none;">TradeMathTools.com ↗</a> (Glent Global Enterprises)
     </div>
-  </footer>
+  <% } else { %>
+    <footer class="site-footer">
+      <div class="container">
+        <!-- Semantic Search & Market Coverage Directory -->
+        <div style="border-bottom: 1px solid var(--border-hairline); padding-bottom: 18px; margin-bottom: 22px; font-size: 0.76rem; color: var(--text-muted); line-height: 1.75;">
+          <strong style="color: var(--text-secondary);">Supported Calculators & Market Tools:</strong>
+          <a href="/position-size-calculator" style="color: inherit;">Forex & Stock Position Size Calculator</a> •
+          <a href="/prop-firm-simulator" style="color: inherit;">Prop Firm Challenge Pass Simulator (FTMO / FundedNext)</a> •
+          <a href="/risk-reward-calculator" style="color: inherit;">Risk-to-Reward & Strategy Expectancy Calculator</a> •
+          <a href="/pip-value-calculator" style="color: inherit;">Forex & Gold (XAU/USD) Pip Value Calculator</a> •
+          <a href="/liquidation-calculator" style="color: inherit;">Crypto & Futures Leverage Liquidation Calculator</a> •
+          <a href="/kelly-criterion-calculator" style="color: inherit;">Kelly Criterion & Half-Kelly Sizing Tool</a> •
+          <a href="/drawdown-recovery-calculator" style="color: inherit;">Asymmetric Drawdown Recovery Calculator</a> •
+          <a href="/fibonacci-calculator" style="color: inherit;">Fibonacci Retracement & 161.8% Extension Calculator</a> •
+          <a href="/pivot-point-calculator" style="color: inherit;">Institutional Floor Pivot Point Calculator</a> •
+          <a href="/compound-growth-calculator" style="color: inherit;">Trading Equity Compound Growth Simulator</a> •
+          <a href="/charts" style="color: inherit;">Live Forex, Crypto, Gold & ETF Charts + Economic Calendar & Screener</a>
+        </div>
+
+        <div class="footer-grid">
+          <div class="footer-brand-block">
+            <div class="footer-title-row">
+              <strong>TradeMathTools.com</strong>
+              <a href="https://www.writeyouremail.com/glent" target="_blank" rel="noopener" class="glent-badge">
+                A Product of Glent Global Enterprises ↗
+              </a>
+            </div>
+            <p class="muted">Fast, zero-login mathematical utilities for disciplined traders. All calculations are for educational purposes only.</p>
+            <p class="copyright-line">&copy; <%= new Date().getFullYear() %> Glent Global Enterprises. All rights reserved.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/charts">Live Charts</a>
+            <a href="/calculators">Calculators</a>
+            <a href="/guides">Guides</a>
+            <a href="/about">About</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms-and-conditions">Terms & Conditions</a>
+            <a href="/disclaimer">Financial Disclaimer</a>
+            <a href="/contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  <% } %>
+
   <script src="/js/calculators.js"></script>
 </body>
 </html>

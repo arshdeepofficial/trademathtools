@@ -82,6 +82,29 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('resExpectancy').textContent = `${expectancy >= 0 ? '+' : ''}${expectancy.toFixed(2)} R / trade`;
       document.getElementById('resRiskUnit').textContent = fmtCurrency(risk);
       document.getElementById('resRewardUnit').textContent = fmtCurrency(reward);
+
+      // Live Visual Stop-Loss vs. Entry vs. Take-Profit Price Bar
+      const lossZone = document.getElementById('rrLossZone');
+      if (lossZone) {
+        const totalSpan = risk + reward;
+        const lossPct = totalSpan > 0 ? Math.min(Math.max((risk / totalSpan) * 100, 12), 88) : 50;
+        const gainPct = 100 - lossPct;
+        const isShort = stop > entry && target < entry;
+
+        lossZone.style.width = `${lossPct}%`;
+        document.getElementById('rrGainZone').style.width = `${gainPct}%`;
+        document.getElementById('rrEntryPin').style.left = `${lossPct}%`;
+        document.getElementById('rrGainPctLabel').textContent = `+${ratio.toFixed(2)}R`;
+
+        const dirBadge = document.getElementById('rrDirectionBadge');
+        dirBadge.textContent = isShort ? 'SHORT SETUP' : 'LONG SETUP';
+        dirBadge.className = `rr-dir-pill ${isShort ? 'short' : 'long'}`;
+
+        document.getElementById('rrTotalSpanText').textContent = `Total Span: ${fmtCurrency(totalSpan)}`;
+        document.getElementById('visStopPrice').textContent = fmtCurrency(stop);
+        document.getElementById('visEntryPrice').textContent = fmtCurrency(entry);
+        document.getElementById('visTargetPrice').textContent = fmtCurrency(target);
+      }
     };
 
     rrForm.addEventListener('input', calcRR);
@@ -169,6 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
       let totalPrincipal = start;
       let lastGain = 0;
       let rowsHtml = '';
+      const points = [{ period: 0, equity: start, principal: start }];
 
       for (let i = 1; i <= periods; i++) {
         const beginBal = balance;
@@ -176,6 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
         balance = beginBal + gain + deposit;
         totalPrincipal += deposit;
         lastGain = gain;
+        points.push({ period: i, equity: balance, principal: totalPrincipal });
 
         rowsHtml += `<tr>
           <td>${i}</td>
@@ -195,6 +220,101 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('resCgPrincipal').textContent = fmtCurrency(totalPrincipal);
       document.getElementById('resCgLastGain').textContent = fmtCurrency(lastGain);
       document.getElementById('cgTableBody').innerHTML = rowsHtml;
+
+      // Interactive Equity Growth Canvas Chart
+      const cgCanvas = document.getElementById('compoundGrowthCanvas');
+      if (cgCanvas) {
+        const ctx = cgCanvas.getContext('2d');
+        const w = cgCanvas.width;
+        const h = cgCanvas.height;
+        const padL = 68;
+        const padR = 24;
+        const padT = 24;
+        const padB = 34;
+        const maxVal = Math.max(...points.map((pt) => pt.equity), 1) * 1.06;
+        const minVal = Math.min(start * 0.95, 0);
+
+        const getX = (idx) => padL + (idx / periods) * (w - padL - padR);
+        const getY = (val) => h - padB - ((val - minVal) / (maxVal - minVal || 1)) * (h - padT - padB);
+
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.font = '12px ui-monospace, SF Mono, monospace';
+        ctx.fillStyle = '#9a9aa2';
+        ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+        for (let g = 0; g <= 4; g++) {
+          const val = minVal + ((maxVal - minVal) * g) / 4;
+          const y = getY(val);
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          ctx.fillText('$' + Math.round(val).toLocaleString('en-US'), 8, y + 4);
+        }
+
+        // Principal line (Dashed Blue)
+        ctx.beginPath();
+        ctx.strokeStyle = '#3b82f6';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 5]);
+        points.forEach((pt, idx) => {
+          const x = getX(idx);
+          const y = getY(pt.principal);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Equity area fill + glowing emerald curve
+        const areaGrad = ctx.createLinearGradient(0, padT, 0, h - padB);
+        areaGrad.addColorStop(0, 'rgba(48, 209, 88, 0.28)');
+        areaGrad.addColorStop(1, 'rgba(48, 209, 88, 0.0)');
+
+        ctx.beginPath();
+        points.forEach((pt, idx) => {
+          const x = getX(idx);
+          const y = getY(pt.equity);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.lineTo(getX(periods), h - padB);
+        ctx.lineTo(getX(0), h - padB);
+        ctx.closePath();
+        ctx.fillStyle = areaGrad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.strokeStyle = '#30d158';
+        ctx.lineWidth = 3;
+        points.forEach((pt, idx) => {
+          const x = getX(idx);
+          const y = getY(pt.equity);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Interactive Hover Tooltip
+        const tooltip = document.getElementById('cgChartTooltip');
+        cgCanvas.onmousemove = (e) => {
+          const rect = cgCanvas.getBoundingClientRect();
+          const scaleX = w / rect.width;
+          const mouseX = (e.clientX - rect.left) * scaleX;
+          const ratio = Math.min(Math.max((mouseX - padL) / (w - padL - padR), 0), 1);
+          const idx = Math.round(ratio * periods);
+          const pt = points[idx];
+          if (!pt || !tooltip) return;
+
+          tooltip.style.display = 'block';
+          tooltip.style.left = `${Math.min(e.offsetX + 14, rect.width - 190)}px`;
+          tooltip.style.top = `${Math.max(e.offsetY - 58, 8)}px`;
+          tooltip.innerHTML = `<strong>Period ${pt.period}</strong><br/>Equity: <span style="color:#30d158;">${fmtCurrency(pt.equity)}</span><br/>Principal: <span style="color:#3b82f6;">${fmtCurrency(pt.principal)}</span>`;
+        };
+        cgCanvas.onmouseleave = () => {
+          if (tooltip) tooltip.style.display = 'none';
+        };
+      }
     };
 
     compForm.addEventListener('input', calcCompound);
@@ -576,17 +696,28 @@ document.addEventListener('DOMContentLoaded', () => {
     calcLiq();
   }
 
-  // 15. Shareable Trade Setup URLs
+  // 15. Shareable & Chart-Auto-Filled Trade Setup URLs
   const activeCalcForm = document.querySelector('.calc-inputs');
   if (activeCalcForm) {
     const params = new URLSearchParams(window.location.search);
     if ([...params.keys()].length > 0) {
+      // Hydrate selects first so default rate presets don't overwrite explicit URL params
       params.forEach((val, key) => {
-        const field = activeCalcForm.querySelector(`[name="${key}"], #${key}`);
+        const field = activeCalcForm.querySelector(`select[name="${key}"], select#${key}, select[id$="${key.charAt(0).toUpperCase() + key.slice(1)}"]`);
         if (field) field.value = val;
       });
+      params.forEach((val, key) => {
+        const field = activeCalcForm.querySelector(`input[name="${key}"], input#${key}, input[id$="${key.charAt(0).toUpperCase() + key.slice(1)}"]`);
+        if (field) field.value = val;
+      });
+
+      const assetLabel = params.get('asset');
+      if (assetLabel) {
+        const headerBadge = document.querySelector('.tool-header .badge');
+        if (headerBadge) headerBadge.textContent += ` • LOADED: ${assetLabel}`;
+      }
+
       activeCalcForm.dispatchEvent(new Event('input'));
-      activeCalcForm.dispatchEvent(new Event('change'));
     }
 
     document.querySelectorAll('.share-setup-btn').forEach((btn) => {
@@ -603,6 +734,23 @@ document.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => (fb.textContent = ''), 2500);
         }
       });
+    });
+  }
+
+  
+
+  // 16. Embeddable Iframe Snippet Copy Handler
+  const copyEmbedBtn = document.getElementById('copyEmbedCodeBtn');
+  const embedTextarea = document.getElementById('embedCodeTextarea');
+  if (copyEmbedBtn && embedTextarea) {
+    copyEmbedBtn.addEventListener('click', () => {
+      embedTextarea.select();
+      navigator.clipboard.writeText(embedTextarea.value);
+      const status = document.getElementById('embedCopyStatus');
+      if (status) {
+        status.textContent = '✓ Embed snippet copied to clipboard!';
+        setTimeout(() => (status.textContent = ''), 2500);
+      }
     });
   }
 });

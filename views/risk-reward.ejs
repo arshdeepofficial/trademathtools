@@ -49,6 +49,38 @@
         <strong id="resRewardUnit">$15.00</strong>
       </div>
     </div>
+    <!-- Live Stop-Loss vs. Entry vs. Take-Profit Price Bar -->
+    <div class="rr-visualizer-box">
+      <div class="rr-vis-header">
+        <span id="rrDirectionBadge" class="rr-dir-pill long">LONG SETUP</span>
+        <span class="muted" id="rrTotalSpanText">Total Range: $15.00</span>
+      </div>
+
+      <div class="rr-bar-track">
+        <div id="rrLossZone" class="rr-zone-loss" style="width: 33.3%;">
+          <span id="rrLossPctLabel">-1R</span>
+        </div>
+        <div id="rrEntryPin" class="rr-entry-pin" style="left: 33.3%;" title="Entry Price"></div>
+        <div id="rrGainZone" class="rr-zone-gain" style="width: 66.7%;">
+          <span id="rrGainPctLabel">+2.0R</span>
+        </div>
+      </div>
+
+      <div class="rr-price-axis">
+        <div>
+          <span>STOP-LOSS</span>
+          <strong id="visStopPrice" style="color: #ef4444;">$145.00</strong>
+        </div>
+        <div style="text-align: center;">
+          <span>ENTRY</span>
+          <strong id="visEntryPrice" style="color: #ffffff;">$150.00</strong>
+        </div>
+        <div style="text-align: right;">
+          <span>TAKE-PROFIT</span>
+          <strong id="visTargetPrice" style="color: #30d158;">$160.00</strong>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 

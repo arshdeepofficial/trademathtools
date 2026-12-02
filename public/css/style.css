@@ -865,3 +865,150 @@ body {
   gap: 10px;
   margin-top: 14px;
 }
+
+/* Risk-to-Reward Visual Stop-Loss / Entry / Take-Profit Bar */
+.rr-visualizer-box {
+  margin-top: 18px;
+  padding: 16px;
+  background: #08080a;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+}
+.rr-vis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+}
+.rr-dir-pill {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+}
+.rr-dir-pill.long { background: rgba(48, 209, 88, 0.16); color: #30d158; }
+.rr-dir-pill.short { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
+
+.rr-bar-track {
+  position: relative;
+  display: flex;
+  height: 32px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--fill-input);
+}
+.rr-zone-loss {
+  background: rgba(239, 68, 68, 0.25);
+  border-right: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fca5a5;
+  transition: width 0.2s ease;
+}
+.rr-zone-gain {
+  background: rgba(48, 209, 88, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #86efac;
+  transition: width 0.2s ease;
+}
+.rr-price-axis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 10px;
+  font-size: 0.72rem;
+}
+.rr-price-axis span { display: block; color: var(--text-secondary); font-size: 0.65rem; }
+.rr-price-axis strong { font-family: ui-monospace, "SF Mono", monospace; font-size: 0.85rem; }
+
+/* Compound Growth Chart Hover Tooltip */
+.cg-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(18, 18, 22, 0.96);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  z-index: 20;
+}
+
+/* Embeddable Iframe Widget Card */
+.embed-widget-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  padding: 22px 24px;
+  margin: 24px 0 44px;
+}
+.embed-code-box {
+  width: 100%;
+  background: #08080a;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 12px;
+  color: #d1d5db;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.78rem;
+  resize: none;
+  line-height: 1.45;
+}
+
+/* TradingView Ticker & Live Chart Containers */
+.tv-ticker-wrap {
+  border-top: 1px solid var(--border-hairline);
+  background: #050505;
+  min-height: 44px;
+  overflow: hidden;
+}
+.tv-chart-shell {
+  background: #08080a;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.chart-tools-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+}
+
+.sym-chip {
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.sym-chip:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+.sym-chip.active {
+  background: var(--ios-green);
+  border-color: var(--ios-green);
+  color: #050505;
+}

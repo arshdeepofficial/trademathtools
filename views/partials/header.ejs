@@ -3,24 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary Search Engine Meta Tags -->
   <title><%= metaTitle %></title>
   <meta name="description" content="<%= metaDescription %>" />
+  <meta name="keywords" content="<%= typeof metaKeywords !== 'undefined' ? metaKeywords : 'trading calculators, position size calculator, risk management, live trading charts' %>" />
+  <meta name="author" content="Glent Global Enterprises" />
+  <meta name="publisher" content="Glent Global Enterprises" />
+  <meta name="application-name" content="TradeMathTools" />
+  <meta name="theme-color" content="#050505" />
+
+  <!-- Google Search Rich Snippet & Indexing Directives -->
+  <meta name="robots" content="<%= (typeof isEmbed !== 'undefined' && isEmbed) ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' %>" />
+  <meta name="googlebot" content="<%= (typeof isEmbed !== 'undefined' && isEmbed) ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large' %>" />
   <link rel="canonical" href="<%= domain %><%= currentPath %>" />
+
+  <!-- Open Graph / Facebook / LinkedIn / Discord Preview -->
+  <meta property="og:site_name" content="TradeMathTools" />
+  <meta property="og:type" content="<%= typeof ogType !== 'undefined' ? ogType : 'website' %>" />
+  <meta property="og:title" content="<%= metaTitle %>" />
+  <meta property="og:description" content="<%= metaDescription %>" />
+  <meta property="og:url" content="<%= domain %><%= currentPath %>" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- X (Twitter) Summary Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="<%= metaTitle %>" />
+  <meta name="twitter:description" content="<%= metaDescription %>" />
+
   <link rel="stylesheet" href="/css/style.css" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "TradeMathTools",
-    "url": "https://trademathtools.com",
-    "applicationCategory": "FinanceApplication",
-    "creator": {
-      "@type": "Organization",
-      "name": "Glent Global Enterprises",
-      "url": "https://www.writeyouremail.com/glent"
-    }
-  }
-  </script>
+
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
@@ -30,6 +43,82 @@
     gtag('config', 'G-XXXXXXXXXX');
   </script>
 
+  <!-- Primary Organization & WebSite Search Schema (115+ Indexed Keywords) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://trademathtools.com/#organization",
+        "name": "Glent Global Enterprises",
+        "url": "https://www.writeyouremail.com/glent",
+        "brand": {
+          "@type": "Brand",
+          "name": "TradeMathTools"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://trademathtools.com/#website",
+        "url": "https://trademathtools.com",
+        "name": "TradeMathTools",
+        "description": "Free institutional-grade trading calculators, live multi-asset charts, economic calendar, screener, and quantitative risk management guides.",
+        "keywords": "<%= metaKeywords %>",
+        "publisher": { "@id": "https://trademathtools.com/#organization" }
+      }
+    ]
+  }
+  </script>
+
+  <% if (typeof tool !== 'undefined') { %>
+  <!-- Dynamic Calculator SoftwareApplication & Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "<%= tool.title %>",
+        "url": "<%= domain %>/<%= tool.slug %>",
+        "description": "<%= tool.description %>",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": { "@id": "https://trademathtools.com/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "<%= domain %>/" },
+          { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "<%= domain %>/calculators" },
+          { "@type": "ListItem", "position": 3, "name": "<%= tool.shortTitle %>", "item": "<%= domain %>/<%= tool.slug %>" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <% } %>
+
+  <% if (typeof activeGuide !== 'undefined' && activeGuide) { %>
+  <!-- Dynamic Quantitative Guide TechArticle Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "<%= activeGuide.title %>",
+    "description": "<%= activeGuide.summary %>",
+    "url": "<%= domain %>/guides/<%= activeGuide.slug %>",
+    "author": { "@id": "https://trademathtools.com/#organization" },
+    "publisher": { "@id": "https://trademathtools.com/#organization" }
+  }
+  </script>
+  <% } %>
+
   <!-- Structured FAQ Schema for Rich Search Snippets -->
   <script type="application/ld+json">
   {
@@ -38,10 +127,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Are TradeMathTools calculators free to use?",
+        "name": "Are TradeMathTools calculators completely free to use?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. All 10 trading calculators and 16 quantitative formula guides on TradeMathTools.com (a Glent Global Enterprises product) are completely free with no registration required."
+          "text": "Yes. All 10 trading calculators, live multi-asset charts, and 16 quantitative formula guides on TradeMathTools.com (a Glent Global Enterprises product) are 100% free with zero signup required."
         }
       },
       {
@@ -51,12 +140,21 @@
           "@type": "Answer",
           "text": "Multiply your account balance by your risk percentage to find maximum dollar risk, then divide by the dollar distance between your entry price and stop-loss price."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Does TradeMathTools include live Forex, Crypto, and ETF charts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The Live Charts terminal on TradeMathTools.com streams real-time charts for EUR/USD, Gold, Bitcoin, Ethereum, SPY, and QQQ alongside an Economic Calendar and Market Screener."
+        }
       }
     ]
   }
   </script>
 </head>
 <body>
+  <% if (typeof isEmbed === 'undefined' || !isEmbed) { %>
   <header class="glent-navbar">
     <div class="container nav-flex">
       <a href="/" class="brand">
@@ -69,6 +167,7 @@
 
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="/" class="nav-item <%= currentPath === '/' ? 'active' : '' %>">OVERVIEW</a>
+        <a href="/charts" class="nav-item <%= currentPath === '/charts' ? 'active' : '' %>">LIVE CHARTS</a>
 
         <div class="nav-dropdown">
           <a href="/calculators" class="nav-item <%= currentPath === '/calculators' || tools.some(t => currentPath === '/' + t.slug) ? 'active' : '' %>">
@@ -109,5 +208,30 @@
         <span class="telemetry-meta hide-mobile">DIVISION: <strong class="accent-blue">QUANTITATIVE UTILITIES</strong></span>
       </div>
     </div>
+
+    <!-- Live Global Market Ticker Tape -->
+    <div class="tv-ticker-wrap">
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+        {
+          "symbols": [
+            { "proName": "FX:EURUSD", "title": "EUR/USD" },
+            { "proName": "OANDA:XAUUSD", "title": "GOLD (XAU)" },
+            { "proName": "BITSTAMP:BTCUSD", "title": "BITCOIN" },
+            { "proName": "AMEX:SPY", "title": "S&P 500" },
+            { "proName": "NASDAQ:QQQ", "title": "NASDAQ 100" },
+            { "proName": "FX:USDJPY", "title": "USD/JPY" }
+          ],
+          "showSymbolLogo": false,
+          "isTransparent": true,
+          "displayMode": "adaptive",
+          "colorTheme": "dark",
+          "locale": "en"
+        }
+        </script>
+      </div>
+    </div>
   </header>
-  <main class="container">
+  <% } %>
+  <main class="container" style="<%= (typeof isEmbed !== 'undefined' && isEmbed) ? 'padding-top: 16px;' : '' %>">

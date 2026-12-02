@@ -58,6 +58,25 @@
 
 <article class="seo-content">
   <h2>Period-by-Period Growth Breakdown</h2>
+  <!-- Interactive Compound Equity Growth Visualizer -->
+<div class="seo-content" style="margin-bottom: 20px;">
+  <div class="section-header-row" style="margin-bottom: 14px;">
+    <div>
+      <span class="badge">EQUITY CURVE VISUALIZER</span>
+      <h2 style="margin-top: 8px; margin-bottom: 2px;">Projected Equity vs. Principal Deposited</h2>
+      <p class="muted" style="margin: 0;">Hover over any period point on the chart to inspect exact compounding balance and cumulative profit.</p>
+    </div>
+    <div style="display: flex; gap: 14px; font-size: 0.78rem; font-weight: 700;">
+      <span style="color: #30d158;">● Total Equity</span>
+      <span style="color: #3b82f6;">● Principal</span>
+    </div>
+  </div>
+
+  <div style="position: relative;">
+    <canvas id="compoundGrowthCanvas" width="960" height="300" style="width: 100%; height: auto; display: block; background: #08080a; border-radius: 12px; border: 1px solid var(--border-hairline);"></canvas>
+    <div id="cgChartTooltip" class="cg-tooltip" style="display: none;"></div>
+  </div>
+</div>
   <div class="table-wrap">
     <table class="data-table">
       <thead>

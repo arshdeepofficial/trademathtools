@@ -1,21 +1,194 @@
 <%- include('partials/header') %>
 
-<article class="seo-content legal-page">
-  <span class="badge">Glent Global Enterprises</span>
-  <h1 style="margin-top: 10px;"><%= page.title %></h1>
+<section class="glent-hero" style="padding-bottom: 24px;">
+  <div class="glent-division-pill">
+    <span>🏛️</span>
+    <span>GLENT GLOBAL ENTERPRISES • GOVERNANCE & COMPLIANCE</span>
+  </div>
+  <h1><%= page.title %></h1>
+  <p class="hero-sub">Effective Date: December 2, 2026 • Domain: <strong>trademathtools.com</strong></p>
 
-  <% if (page.type === 'about') { %>
-    <p><strong>TradeMathTools.com</strong> is a financial utility product developed and operated by <strong>Glent Global Enterprises</strong>. We build fast, browser-based mathematical calculators for stock, options, forex, and futures traders.</p>
-    <p>Our mission is to make institutional-grade risk management formulas instant, transparent, and accessible without paywalls or mandatory signups. Explore more software products from <a href="https://www.writeyouremail.com/glent" target="_blank" rel="noopener" style="color: var(--ios-blue);">Glent Global Enterprises</a>.</p>
-  <% } else if (page.type === 'disclaimer') { %>
-    <p>All calculators, formulas, and educational articles on <strong>TradeMathTools.com</strong> (a product of <strong>Glent Global Enterprises</strong>) are provided strictly for informational and educational purposes. Nothing on this website constitutes financial, investment, tax, or trading advice. Trading involves substantial risk of loss; always verify calculations independently before placing live orders.</p>
-  <% } else if (page.type === 'privacy') { %>
-    <p><strong>TradeMathTools.com</strong>, operated by <strong>Glent Global Enterprises</strong>, does not require account registration and does not store your trade inputs on our servers. Optional user presets (such as default account balance and risk percentage) are saved strictly inside your browser's <code>localStorage</code>.</p>
-    <p><strong>Third-Party Advertising & Cookies:</strong> We use third-party advertising networks (such as Google AdSense) to serve ads when you visit our website. These companies may use cookies and web beacons to serve ads based on prior visits to this or other websites. You may opt out of personalized advertising by visiting Google's Ads Settings.</p>
-  <% } else if (page.type === 'contact') { %>
-    <p><strong>TradeMathTools.com</strong> is a product of <strong>Glent Global Enterprises</strong>.</p>
-    <p>Have a suggestion for a new trading calculator, partnership inquiry, or bug report? Reach out to our team at: <strong>support@trademathtools.com</strong></p>
-  <% } %>
-</article>
+  <!-- Quick Legal Navigation Tabs -->
+  <div class="ios-segmented" role="tablist" aria-label="Legal & Company Pages">
+    <a href="/about" class="seg-btn <%= page.type === 'about' ? 'active' : '' %>" style="text-decoration:none;">ABOUT</a>
+    <a href="/privacy-policy" class="seg-btn <%= page.type === 'privacy' ? 'active' : '' %>" style="text-decoration:none;">PRIVACY POLICY</a>
+    <a href="/terms-and-conditions" class="seg-btn <%= page.type === 'terms' ? 'active' : '' %>" style="text-decoration:none;">TERMS & CONDITIONS</a>
+    <a href="/disclaimer" class="seg-btn <%= page.type === 'disclaimer' ? 'active' : '' %>" style="text-decoration:none;">DISCLAIMER</a>
+    <a href="/contact" class="seg-btn <%= page.type === 'contact' ? 'active' : '' %>" style="text-decoration:none;">CONTACT</a>
+  </div>
+</section>
+
+<% if (page.type === 'about') { %>
+  <article class="seo-content">
+    <span class="badge">COMPANY & MISSION</span>
+    <h2 style="margin-top: 10px;">Engineering Disciplined Quantitative Trading Utilities</h2>
+    <p><strong>TradeMathTools.com</strong> is a quantitative financial utility and market visualization platform developed and operated by <strong>Glent Global Enterprises</strong>. Our mission is to eliminate guesswork from retail and prop-firm trading by giving every market participant instant access to institutional-grade risk sizing, expectancy mathematics, and live multi-asset price charts—completely free and without account registration.</p>
+
+    <h3>What We Build</h3>
+    <ul style="color: var(--text-secondary); line-height: 1.8; margin: 12px 0 20px 20px;">
+      <li><strong>10 Precision Trading Calculators:</strong> Position Size, Risk-to-Reward & Expectancy, Prop Firm Challenge Pass Simulator, Kelly Criterion, Drawdown Recovery, Forex & Gold Pip Value, Compound Growth, Floor Pivot Points, Fibonacci Retracements, and Futures/Crypto Liquidation.</li>
+      <li><strong>All-in-One Live Market Terminal:</strong> Real-time interactive candlestick charts across Forex currencies, Cryptocurrencies, Spot & Index ETFs, and Commodities paired with a live Economic Calendar and Volatility Screener.</li>
+      <li><strong>16 Quantitative Formula Guides:</strong> Plain-English mathematical breakdowns and worked examples covering Sharpe Ratio, Sortino Ratio, Risk of Ruin, ATR Volatility Stops, and geometric compounding.</li>
+    </ul>
+
+    <h3>Part of the Glent Global Enterprises Ecosystem</h3>
+    <p>Alongside <a href="https://www.writeyouremail.com" target="_blank" rel="noopener" style="color: var(--glent-blue);">WriteYourEmail.com</a>, TradeMathTools reflects Glent Global Enterprises' commitment to building fast, privacy-respecting web software that executes directly in browser memory with zero user friction.</p>
+  </article>
+
+<% } else if (page.type === 'privacy') { %>
+  <article class="seo-content">
+    <span class="badge">DATA & COOKIE TRANSPARENCY</span>
+    <h2 style="margin-top: 10px;">Privacy Policy</h2>
+    <p>At <strong>TradeMathTools.com</strong> (operated by <strong>Glent Global Enterprises</strong>), your financial privacy is built into our system architecture. We do not require user accounts, logins, or personal registration to use any calculator, chart, or educational guide.</p>
+
+    <h3>1. Sovereign On-Device Storage (LocalStorage)</h3>
+    <p>When you click <em>"Save Preset"</em> inside our calculators, your preferred account balance and risk percentage are stored exclusively inside your own web browser's <code>localStorage</code>. This data never leaves your device and is never transmitted to or stored on Glent Global Enterprises servers.</p>
+
+    <h3>2. Log Files & Analytics</h3>
+    <p>Like standard web servers, we may collect non-personally identifiable diagnostic telemetry (such as browser type, referring URL, device viewport, and anonymized page-view metrics via <strong>Google Analytics 4</strong>) to monitor site performance, latency, and uptime.</p>
+
+    <h3>3. Google AdSense & Third-Party Cookies</h3>
+    <p>We partner with third-party advertising networks, including <strong>Google AdSense</strong>, to keep TradeMathTools.com 100% free. Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) to serve ads based on a user's prior visits to this website or other websites on the internet.</p>
+    <p>Users may opt out of personalized advertising by visiting <a href="https://myadcenter.google.com/" target="_blank" rel="noopener" style="color: var(--glent-blue);">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener" style="color: var(--glent-blue);">www.aboutads.info</a>.</p>
+
+    <h3>4. Third-Party Market Widgets</h3>
+    <p>Our Live Charts, Ticker Tape, Economic Calendar, and Market Screener embed real-time widgets provided by <strong>TradingView</strong>. Interaction with those embedded widgets is subject to TradingView's respective privacy and cookie policies.</p>
+
+    <h3>5. Your Privacy Rights (GDPR / CCPA)</h3>
+    <p>Because we do not collect or store personal user accounts, you maintain full control over your browser data at all times and can clear saved calculator presets instantly via your browser's site data settings.</p>
+  </article>
+
+<% } else if (page.type === 'terms') { %>
+  <article class="seo-content">
+    <span class="badge">USER AGREEMENT</span>
+    <h2 style="margin-top: 10px;">Terms and Conditions</h2>
+    <p>By accessing or using <strong>TradeMathTools.com</strong> ("the Platform"), operated by <strong>Glent Global Enterprises</strong>, you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, please discontinue use of the Platform.</p>
+
+    <h3>1. License & Permitted Use</h3>
+    <p>We grant you a free, non-exclusive, revocable license to use our calculators, charts, and formula guides for personal or professional trading analysis. Webmasters, educators, and financial bloggers are explicitly permitted to embed our calculators on third-party websites using our official <code>&lt;iframe&gt;</code> widget snippets, provided the attribution link to <strong>TradeMathTools.com</strong> remains intact and unaltered.</p>
+
+    <h3>2. Prohibited Conduct</h3>
+    <ul style="color: var(--text-secondary); line-height: 1.8; margin: 12px 0 20px 20px;">
+      <li>Automated scraping, DDoS attacks, or reverse-engineering of site infrastructure.</li>
+      <li>Framing or white-labeling TradeMathTools calculators while stripping Glent Global Enterprises attribution or injecting deceptive overlays.</li>
+      <li>Republishing our proprietary formula guides verbatim without canonical attribution.</li>
+    </ul>
+
+    <h3>3. Accuracy of Calculations & Market Feeds</h3>
+    <p>While our calculators utilize IEEE-754 floating-point arithmetic and institutional formulas, broker contract specifications, swap fees, commissions, slippage, and exchange maintenance margins vary. Live market quotes and economic calendar feeds are supplied by third-party providers and may experience latency. You are solely responsible for verifying order sizes and margin requirements with your regulated broker before executing live trades.</p>
+
+    <h3>4. Limitation of Liability</h3>
+    <p>In no event shall <strong>Glent Global Enterprises</strong>, its founders, or affiliates be liable for any direct, indirect, incidental, or consequential trading losses, account drawdowns, prop-firm challenge failures, or lost profits resulting from your use of TradeMathTools.com.</p>
+
+    <h3>5. Modifications</h3>
+    <p>Glent Global Enterprises reserves the right to update these Terms and Conditions at any time. Continued use of TradeMathTools.com following updates constitutes acceptance of the revised terms.</p>
+  </article>
+
+<% } else if (page.type === 'disclaimer') { %>
+  <article class="seo-content">
+    <span class="badge">RISK DISCLOSURE</span>
+    <h2 style="margin-top: 10px;">Financial & Educational Disclaimer</h2>
+    <p><strong>No Financial or Investment Advice:</strong> All calculators, Monte Carlo simulations, formula guides, charts, and screener outputs on <strong>TradeMathTools.com</strong> are provided strictly for <strong>educational and informational purposes only</strong>. Nothing on this website constitutes investment advice, financial planning, tax advice, or a solicitation to buy or sell any security, currency pair, cryptocurrency, derivative, or ETF.</p>
+    <p><strong>High-Risk Market Warning:</strong> Trading foreign exchange (Forex), cryptocurrencies, leveraged perpetual futures, options, and equities carries a high level of risk and may not be suitable for all investors. Leverage can work both for and against you, and you may sustain a loss of some or all of your initial invested capital.</p>
+    <p><strong>Hypothetical Simulations:</strong> Monte Carlo equity curves, compound growth tables, and prop-firm pass probabilities are mathematical models based on user-supplied inputs. Past performance or simulated expectancy does not guarantee future trading results.</p>
+  </article>
+
+<% } else if (page.type === 'contact') { %>
+  <div class="calc-wrapper">
+    <form id="contactGlentForm" class="calc-inputs">
+      <span class="badge">DIRECT SUPPORT & PARTNERSHIPS</span>
+      <h2 style="font-size: 1.35rem; margin: 10px 0 6px;">Send a Message to Glent Global</h2>
+      <p class="muted" style="margin-bottom: 18px;">Have a formula request, bug report, custom widget inquiry, or advertising proposal? Reach out below.</p>
+
+      <div class="form-group">
+        <label for="ctName">Your Name</label>
+        <input type="text" id="ctName" placeholder="e.g. Alex Mercer" required />
+      </div>
+
+      <div class="form-group">
+        <label for="ctEmail">Your Email Address</label>
+        <input type="email" id="ctEmail" placeholder="alex@domain.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="ctTopic">Inquiry Category</label>
+        <select id="ctTopic" class="form-select">
+          <option value="Calculator / Feature Request">New Calculator or Feature Request</option>
+          <option value="Bug Report / Formula Feedback">Bug Report or Formula Verification</option>
+          <option value="Advertising / Sponsorship">Advertising & Sponsorship Inquiry</option>
+          <option value="Website Embedding / Partnership">Widget Embedding & Partnership</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="ctMessage">Message</label>
+        <textarea id="ctMessage" rows="4" placeholder="Describe your question, suggested formula, or partnership details..." required style="width: 100%; padding: 12px; background: var(--fill-input); border: 1px solid var(--border-strong); border-radius: 10px; color: #ffffff; font-family: inherit; font-size: 0.92rem; resize: vertical;"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="glent-cta-pill" style="border: none; cursor: pointer;">
+          ✉️ COMPOSE & SEND INQUIRY ↗
+        </button>
+        <span id="contactFormStatus" class="muted" style="color: var(--ios-green);"></span>
+      </div>
+    </form>
+
+    <div class="calc-results">
+      <div class="result-primary">
+        <span class="result-label">Official Support & Press Desk</span>
+        <strong class="result-value" style="font-size: 1.35rem;">help@writeyouremail.com</strong>
+      </div>
+
+      <div class="result-grid">
+        <div class="stat-box">
+          <span>Parent Organization</span>
+          <strong>Glent Global Enterprises</strong>
+        </div>
+        <div class="stat-box">
+          <span>Typical Response Time</span>
+          <strong class="text-green">24 – 48 Hours</strong>
+        </div>
+        <div class="stat-box">
+          <span>Corporate Portal</span>
+          <strong><a href="https://www.writeyouremail.com/glent" target="_blank" rel="noopener" style="color: var(--glent-blue); text-decoration: none;">writeyouremail.com/glent ↗</a></strong>
+        </div>
+        <div class="stat-box">
+          <span>Direct Email Action</span>
+          <strong><button type="button" id="copySupportEmailBtn" class="btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;">Copy Email</button></strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const form = document.getElementById('contactGlentForm');
+      const copyBtn = document.getElementById('copySupportEmailBtn');
+      const statusEl = document.getElementById('contactFormStatus');
+
+      copyBtn?.addEventListener('click', () => {
+        navigator.clipboard.writeText('help@writeyouremail.com');
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => (copyBtn.textContent = 'Copy Email'), 2000);
+      });
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('ctName').value.trim();
+        const email = document.getElementById('ctEmail').value.trim();
+        const topic = document.getElementById('ctTopic').value;
+        const msg = document.getElementById('ctMessage').value.trim();
+
+        const subject = encodeURIComponent(`[TradeMathTools — ${topic}] from ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nReply Email: ${email}\nTopic: ${topic}\n\nMessage:\n${msg}`);
+
+        if (statusEl) {
+          statusEl.textContent = '✓ Opening your email client with pre-filled inquiry...';
+        }
+        window.location.href = `mailto:help@writeyouremail.com?subject=${subject}&body=${body}`;
+      });
+    })();
+  </script>
+<% } %>
 
 <%- include('partials/footer') %>

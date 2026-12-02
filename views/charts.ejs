@@ -1,0 +1,272 @@
+<%- include('partials/header') %>
+
+<section class="glent-hero" style="padding-bottom: 20px;">
+  <div class="glent-division-pill">
+    <span class="pulse-dot"></span>
+    <span>ALL-IN-ONE MULTI-ASSET MARKET TERMINAL</span>
+  </div>
+  <h1>Currencies, Crypto & ETFs — Live Charts</h1>
+  <p class="hero-sub">Switch across major & minor Forex pairs, cryptocurrencies, spot & index ETFs, or check high-impact economic releases before executing trades.</p>
+
+  <!-- Asset Class Category Filter -->
+  <div class="ios-segmented" role="tablist" aria-label="Asset Class Filter" style="margin-bottom: 12px;">
+    <button type="button" class="seg-btn active" data-assetcat="forex">CURRENCIES (FOREX)</button>
+    <button type="button" class="seg-btn" data-assetcat="crypto">CRYPTO</button>
+    <button type="button" class="seg-btn" data-assetcat="etfs">ETFs</button>
+    <button type="button" class="seg-btn" data-assetcat="commodities">GOLD & INDICES</button>
+  </div>
+
+  <!-- Quick Symbol Pills -->
+  <div id="symbolPillContainer" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+</section>
+
+<!-- Live Interactive Candlestick Chart -->
+<section class="tv-chart-shell">
+  <div id="tv_advanced_chart" style="height: 580px; width: 100%;"></div>
+</section>
+
+<!-- Auto-Fill Calculator Action Bar -->
+<div class="chart-tools-bar">
+  <div>
+    <span class="muted" style="font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em;">AUTO-FILL CALCULATORS FOR:</span>
+    <strong id="activeTickerBadge" style="color: var(--ios-green); margin-left: 6px; font-family: ui-monospace, monospace;">EUR/USD</strong>
+  </div>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <a id="autoPosLink" href="/position-size-calculator" class="see-all-btn">⚖️ Position Size ↗</a>
+    <a id="autoPipLink" href="/pip-value-calculator" class="see-all-btn">💱 Pip Value ↗</a>
+    <a id="autoLiqLink" href="/liquidation-calculator" class="see-all-btn">⚡ Liquidation ↗</a>
+    <a id="autoFibLink" href="/fibonacci-calculator" class="see-all-btn">🌀 Fibonacci ↗</a>
+  </div>
+</div>
+
+<div class="ad-slot" aria-label="Advertisement">
+  <span>Ad Placement (728×90 / Responsive Display)</span>
+</div>
+
+<!-- Live Global Economic Calendar -->
+<section class="ios-section" style="margin-top: 28px;">
+  <div class="section-header-row">
+    <div>
+      <span class="badge">MACRO & CENTRAL BANK EVENTS</span>
+      <h2 style="font-size: 1.5rem; font-weight: 800; margin-top: 8px; margin-bottom: 2px;">Live Economic Calendar</h2>
+      <p class="muted" style="margin: 0;">Track upcoming CPI, NFP, FOMC rate decisions, and GDP releases before sizing positions.</p>
+    </div>
+  </div>
+
+  <div class="tv-chart-shell" style="padding: 10px;">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+      {
+        "colorTheme": "dark",
+        "isTransparent": true,
+        "width": "100%",
+        "height": "480",
+        "locale": "en",
+        "importanceFilter": "0,1",
+        "countryFilter": "us,eu,gb,jp,in,ca,au,ch"
+      }
+      </script>
+    </div>
+  </div>
+</section>
+
+<!-- Live Forex & Crypto Market Screener -->
+<section class="ios-section" style="margin-top: 28px;">
+  <div class="section-header-row">
+    <div>
+      <span class="badge">REAL-TIME VOLATILITY & TECHNICAL SCANNER</span>
+      <h2 style="font-size: 1.5rem; font-weight: 800; margin-top: 8px; margin-bottom: 2px;">Live Forex & Crypto Screener</h2>
+      <p class="muted" style="margin: 0;">Scan live momentum, RSI technical ratings, bid/ask spreads, and 24-hour volume across global currencies and crypto assets.</p>
+    </div>
+
+    <div class="ios-segmented" role="tablist" aria-label="Screener Market Toggle">
+      <button type="button" class="seg-btn active" data-screener="forex">FOREX SCREENER</button>
+      <button type="button" class="seg-btn" data-screener="crypto">CRYPTO SCREENER</button>
+    </div>
+  </div>
+
+  <div class="tv-chart-shell" style="padding: 10px;">
+    <div id="tvScreenerMount" style="min-height: 500px; width: 100%;"></div>
+  </div>
+</section>
+
+<script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+<script>
+  (() => {
+    const ASSET_GROUPS = {
+      forex: [
+        { label: 'EUR/USD', symbol: 'FX:EURUSD', pipType: 'usd_quote', refPrice: 1.0850, stopDelta: 0.0050 },
+        { label: 'GBP/USD', symbol: 'FX:GBPUSD', pipType: 'usd_quote', refPrice: 1.2650, stopDelta: 0.0060 },
+        { label: 'USD/JPY', symbol: 'FX:USDJPY', pipType: 'jpy_quote', refPrice: 150.00, stopDelta: 0.65 },
+        { label: 'USD/INR', symbol: 'FX_IDC:USDINR', pipType: 'usd_base', refPrice: 84.50, stopDelta: 0.25 },
+        { label: 'AUD/USD', symbol: 'FX:AUDUSD', pipType: 'usd_quote', refPrice: 0.6550, stopDelta: 0.0040 },
+        { label: 'USD/CAD', symbol: 'FX:USDCAD', pipType: 'usd_base', refPrice: 1.3850, stopDelta: 0.0050 },
+        { label: 'USD/CHF', symbol: 'FX:USDCHF', pipType: 'usd_base', refPrice: 0.8820, stopDelta: 0.0045 },
+        { label: 'EUR/JPY', symbol: 'FX:EURJPY', pipType: 'jpy_quote', refPrice: 162.50, stopDelta: 0.75 },
+        { label: 'GBP/JPY', symbol: 'FX:GBPJPY', pipType: 'jpy_quote', refPrice: 190.00, stopDelta: 0.90 }
+      ],
+      crypto: [
+        { label: 'BTC/USD', symbol: 'BITSTAMP:BTCUSD', pipType: 'usd_quote', refPrice: 95000, stopDelta: 2200 },
+        { label: 'ETH/USD', symbol: 'BITSTAMP:ETHUSD', pipType: 'usd_quote', refPrice: 3400, stopDelta: 120 },
+        { label: 'SOL/USD', symbol: 'COINBASE:SOLUSD', pipType: 'usd_quote', refPrice: 210, stopDelta: 12 },
+        { label: 'XRP/USD', symbol: 'BITSTAMP:XRPUSD', pipType: 'usd_quote', refPrice: 1.45, stopDelta: 0.08 },
+        { label: 'BNB/USDT', symbol: 'BINANCE:BNBUSDT', pipType: 'usd_quote', refPrice: 640, stopDelta: 25 },
+        { label: 'DOGE/USD', symbol: 'COINBASE:DOGEUSD', pipType: 'usd_quote', refPrice: 0.38, stopDelta: 0.03 }
+      ],
+      etfs: [
+        { label: 'SPY (S&P 500)', symbol: 'AMEX:SPY', pipType: 'usd_quote', refPrice: 595.00, stopDelta: 6.00 },
+        { label: 'QQQ (NASDAQ 100)', symbol: 'NASDAQ:QQQ', pipType: 'usd_quote', refPrice: 510.00, stopDelta: 7.50 },
+        { label: 'IBIT (BTC ETF)', symbol: 'NASDAQ:IBIT', pipType: 'usd_quote', refPrice: 54.00, stopDelta: 2.20 },
+        { label: 'ETHA (ETH ETF)', symbol: 'NASDAQ:ETHA', pipType: 'usd_quote', refPrice: 26.00, stopDelta: 1.40 },
+        { label: 'GLD (Gold ETF)', symbol: 'AMEX:GLD', pipType: 'usd_quote', refPrice: 245.00, stopDelta: 3.50 },
+        { label: 'SMH (Semiconductors)', symbol: 'NASDAQ:SMH', pipType: 'usd_quote', refPrice: 245.00, stopDelta: 5.50 }
+      ],
+      commodities: [
+        { label: 'XAU/USD (Gold)', symbol: 'OANDA:XAUUSD', pipType: 'gold', refPrice: 2650.00, stopDelta: 18.00 },
+        { label: 'XAG/USD (Silver)', symbol: 'OANDA:XAGUSD', pipType: 'usd_quote', refPrice: 31.20, stopDelta: 0.65 },
+        { label: 'USOIL (WTI Crude)', symbol: 'TVC:USOIL', pipType: 'usd_quote', refPrice: 70.50, stopDelta: 1.40 },
+        { label: 'US500', symbol: 'FOREXCOM:SPXUSD', pipType: 'usd_quote', refPrice: 5980.00, stopDelta: 35.00 },
+        { label: 'NAS100', symbol: 'FOREXCOM:NSXUSD', pipType: 'usd_quote', refPrice: 20900.00, stopDelta: 140.00 }
+      ]
+    };
+
+    const ALL_ITEMS = Object.values(ASSET_GROUPS).flat();
+    const WATCHLIST_ALL = ALL_ITEMS.map((i) => i.symbol);
+    let currentSymbol = 'FX:EURUSD';
+
+    const updateCalculatorLinks = (item) => {
+      const badge = document.getElementById('activeTickerBadge');
+      if (badge) badge.textContent = item.label;
+
+      const entry = item.refPrice;
+      const stop = +(entry - item.stopDelta).toFixed(4);
+      const high = +(entry + item.stopDelta * 2).toFixed(4);
+      const low = +(entry - item.stopDelta * 2).toFixed(4);
+
+      document.getElementById('autoPosLink').href =
+        `/position-size-calculator?entry=${entry}&stop=${stop}&asset=${encodeURIComponent(item.label)}`;
+
+      document.getElementById('autoPipLink').href =
+        `/pip-value-calculator?type=${item.pipType}&rate=${entry}&asset=${encodeURIComponent(item.label)}`;
+
+      document.getElementById('autoLiqLink').href =
+        `/liquidation-calculator?entry=${entry}&leverage=10&asset=${encodeURIComponent(item.label)}`;
+
+      document.getElementById('autoFibLink').href =
+        `/fibonacci-calculator?high=${high}&low=${low}&asset=${encodeURIComponent(item.label)}`;
+    };
+
+    const renderTVChart = (symbol) => {
+      currentSymbol = symbol;
+      const item = ALL_ITEMS.find((i) => i.symbol === symbol) || ALL_ITEMS[0];
+      updateCalculatorLinks(item);
+
+      const container = document.getElementById('tv_advanced_chart');
+      if (!container || typeof TradingView === 'undefined') return;
+      container.innerHTML = '';
+
+      new TradingView.widget({
+        autosize: true,
+        symbol: symbol,
+        interval: '60',
+        timezone: 'Etc/UTC',
+        theme: 'dark',
+        style: '1',
+        locale: 'en',
+        backgroundColor: '#08080a',
+        gridColor: 'rgba(255, 255, 255, 0.05)',
+        allow_symbol_change: true,
+        watchlist: WATCHLIST_ALL,
+        details: true,
+        hide_top_toolbar: false,
+        hide_side_toolbar: false,
+        save_image: true,
+        container_id: 'tv_advanced_chart'
+      });
+    };
+
+    const pillBox = document.getElementById('symbolPillContainer');
+
+    const renderPills = (catKey) => {
+      const items = ASSET_GROUPS[catKey] || [];
+      pillBox.innerHTML = items
+        .map(
+          (item, idx) =>
+            `<button type="button" class="sym-chip ${item.symbol === currentSymbol || (idx === 0 && !items.some((i) => i.symbol === currentSymbol)) ? 'active' : ''}" data-sym="${item.symbol}">${item.label}</button>`
+        )
+        .join('');
+
+      pillBox.querySelectorAll('.sym-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pillBox.querySelectorAll('.sym-chip').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderTVChart(btn.dataset.sym);
+        });
+      });
+
+      if (items.length && !items.some((i) => i.symbol === currentSymbol)) {
+        renderTVChart(items[0].symbol);
+      }
+    };
+
+    document.querySelectorAll('[data-assetcat]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('[data-assetcat]').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderPills(tab.dataset.assetcat);
+      });
+    });
+
+    // Live Forex & Crypto Screener Switcher
+    const renderTVScreener = (marketType) => {
+      const mount = document.getElementById('tvScreenerMount');
+      if (!mount) return;
+      mount.innerHTML = '';
+
+      const container = document.createElement('div');
+      container.className = 'tradingview-widget-container';
+      container.style.width = '100%';
+      container.style.height = '500px';
+
+      const widgetDiv = document.createElement('div');
+      widgetDiv.className = 'tradingview-widget-container__widget';
+      container.appendChild(widgetDiv);
+
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-screener.js';
+      script.async = true;
+
+      const isCrypto = marketType === 'crypto';
+      script.text = JSON.stringify({
+        width: '100%',
+        height: 500,
+        defaultColumn: 'overview',
+        defaultScreen: 'general',
+        market: isCrypto ? 'crypto' : 'forex',
+        showToolbar: true,
+        colorTheme: 'dark',
+        locale: 'en',
+        isTransparent: true
+      });
+
+      container.appendChild(script);
+      mount.appendChild(container);
+    };
+
+    document.querySelectorAll('[data-screener]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-screener]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTVScreener(btn.dataset.screener);
+      });
+    });
+
+    renderPills('forex');
+    renderTVChart('FX:EURUSD');
+    renderTVScreener('forex');
+  })();
+</script>
+
+<%- include('partials/footer') %>
