@@ -316,7 +316,7 @@ app.get('/robots.txt', (req, res) => {
 // Ads.txt
 app.get('/ads.txt', (req, res) => {
   res.type('text/plain');
-  res.send('google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0');
+  res.send('google.com, pub-9811647185557408, DIRECT, f08c47fec0942fa0');
 });
 
 // 404 Handler
