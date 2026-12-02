@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<div class="tool-header">
+  <span class="badge"><%= tool.category %></span>
+  <h1><%= tool.title %></h1>
+  <p><%= tool.description %></p>
+</div>
+
+<div class="calc-wrapper">
+  <form id="pivotCalcForm" class="calc-inputs">
+    <div class="form-group">
+      <label for="pvHigh">Prior Session High ($)</label>
+      <input type="number" id="pvHigh" value="205.50" step="any" required />
+    </div>
+    <div class="form-group">
+      <label for="pvLow">Prior Session Low ($)</label>
+      <input type="number" id="pvLow" value="198.20" step="any" required />
+    </div>
+    <div class="form-group">
+      <label for="pvClose">Prior Session Close ($)</label>
+      <input type="number" id="pvClose" value="203.10" step="any" required />
+    </div>
+  </form>
+
+  <div class="calc-results">
+    <div class="result-primary">
+      <span class="result-label">Central Pivot Point (P)</span>
+      <strong id="resPivotP" class="result-value">$202.27</strong>
+    </div>
+    <div class="result-grid">
+      <div class="stat-box">
+        <span>Resistance 1 (R1)</span>
+        <strong id="resPivotR1">$206.33</strong>
+      </div>
+      <div class="stat-box">
+        <span>Support 1 (S1)</span>
+        <strong id="resPivotS1">$199.03</strong>
+      </div>
+      <div class="stat-box">
+        <span>Resistance 2 (R2)</span>
+        <strong id="resPivotR2">$209.57</strong>
+      </div>
+      <div class="stat-box">
+        <span>Support 2 (S2)</span>
+        <strong id="resPivotS2">$194.97</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-slot" aria-label="Advertisement">
+  <span>Ad Placement (Responsive Display)</span>
+</div>
+
+<article class="seo-content">
+  <h2>Classic Floor Pivot Point Formulas</h2>
+  <p>Institutional desks and intraday traders use floor pivot points derived from the prior session's High, Low, and Close to identify objective support and resistance zones:</p>
+  <pre class="formula-box">Pivot (P) = (High + Low + Close) ÷ 3
+R1 = (2 × P) − Low   |   S1 = (2 × P) − High
+R2 = P + (High − Low) |   S2 = P − (High − Low)</pre>
+</article>
+
+<%- include('partials/footer') %>

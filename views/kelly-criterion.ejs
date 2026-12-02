@@ -1,0 +1,66 @@
+<%- include('partials/header') %>
+
+<div class="tool-header">
+  <span class="badge"><%= tool.category %></span>
+  <h1><%= tool.title %></h1>
+  <p><%= tool.description %></p>
+</div>
+
+<div class="calc-wrapper">
+  <form id="kellyCalcForm" class="calc-inputs">
+    <div class="form-group">
+      <label for="kcBalance">Account Capital ($)</label>
+      <input type="number" id="kcBalance" name="balance" value="25000" step="100" required />
+    </div>
+    <div class="form-group">
+      <label for="kcWinRate">Historical Win Rate (%)</label>
+      <input type="number" id="kcWinRate" name="winrate" value="52" step="0.5" required />
+    </div>
+    <div class="form-group">
+      <label for="kcRR">Average Win / Loss Ratio (R)</label>
+      <input type="number" id="kcRR" name="rr" value="1.8" step="0.1" required />
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn-secondary share-setup-btn">🔗 Copy Setup Link</button>
+      <span class="muted share-feedback"></span>
+    </div>
+  </form>
+
+  <div class="calc-results">
+    <div class="result-primary">
+      <span class="result-label">Full Kelly Optimal Allocation</span>
+      <strong id="resKcFull" class="result-value">25.33%</strong>
+    </div>
+    <div class="result-grid">
+      <div class="stat-box">
+        <span>Half-Kelly (Recommended)</span>
+        <strong id="resKcHalf">12.67% ($3,167)</strong>
+      </div>
+      <div class="stat-box">
+        <span>Quarter-Kelly (Conservative)</span>
+        <strong id="resKcQuarter">6.33% ($1,583)</strong>
+      </div>
+      <div class="stat-box">
+        <span>Strategy Edge (Expectancy)</span>
+        <strong id="resKcEdge">+0.46 R</strong>
+      </div>
+      <div class="stat-box">
+        <span>Mathematical Status</span>
+        <strong id="resKcStatus" class="text-green">Positive Edge</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-slot" aria-label="Advertisement">
+  <span>Ad Placement (728×90 / Responsive Display)</span>
+</div>
+
+<article class="seo-content">
+  <h2>The Kelly Criterion Equation</h2>
+  <p>The Kelly Criterion computes the exact capital fraction that maximizes geometric compounding speed over infinite trials without risking bankruptcy:</p>
+  <pre class="formula-box">Kelly % (f*) = W − [ (1 − W) ÷ R ]</pre>
+  <p>Read the full breakdown in our <a href="/guides/kelly-criterion-position-sizing" style="color: var(--glent-blue);">Kelly Criterion Formula Guide</a>.</p>
+</article>
+
+<%- include('partials/footer') %>

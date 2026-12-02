@@ -1,0 +1,66 @@
+<%- include('partials/header') %>
+
+<div class="tool-header">
+  <span class="badge"><%= tool.category %></span>
+  <h1><%= tool.title %></h1>
+  <p><%= tool.description %></p>
+</div>
+
+<div class="calc-wrapper">
+  <form id="rrCalcForm" class="calc-inputs">
+    <div class="form-group">
+      <label for="rrEntry">Entry Price ($)</label>
+      <input type="number" id="rrEntry" value="100.00" step="any" required />
+    </div>
+    <div class="form-group">
+      <label for="rrStop">Stop-Loss Price ($)</label>
+      <input type="number" id="rrStop" value="95.00" step="any" required />
+    </div>
+    <div class="form-group">
+      <label for="rrTarget">Take-Profit Target ($)</label>
+      <input type="number" id="rrTarget" value="115.00" step="any" required />
+    </div>
+    <div class="form-group">
+      <label for="rrWinRate">Estimated Win Rate (%)</label>
+      <input type="number" id="rrWinRate" value="45" step="1" min="1" max="99" required />
+    </div>
+  </form>
+
+  <div class="calc-results">
+    <div class="result-primary">
+      <span class="result-label">Risk-to-Reward Ratio</span>
+      <strong id="resRRRatio" class="result-value">1 : 3.00</strong>
+    </div>
+    <div class="result-grid">
+      <div class="stat-box">
+        <span>Breakeven Win Rate</span>
+        <strong id="resBreakeven">25.0%</strong>
+      </div>
+      <div class="stat-box">
+        <span>Mathematical Expectancy</span>
+        <strong id="resExpectancy">+0.80 R / trade</strong>
+      </div>
+      <div class="stat-box">
+        <span>Risk per Unit</span>
+        <strong id="resRiskUnit">$5.00</strong>
+      </div>
+      <div class="stat-box">
+        <span>Reward per Unit</span>
+        <strong id="resRewardUnit">$15.00</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-slot" aria-label="Advertisement">
+  <span>Ad Placement (Responsive Display)</span>
+</div>
+
+<article class="seo-content">
+  <h2>Understanding Expectancy & Breakeven Win Rate</h2>
+  <p>A high win rate means nothing if your average loss is larger than your average win. Expectancy tells you how much you make on average per dollar risked over a large sample of trades:</p>
+  <pre class="formula-box">Expectancy (R) = (Win Rate × Reward-to-Risk Ratio) − (Loss Rate × 1)</pre>
+  <p>Any strategy with an expectancy above <strong>0.00 R</strong> has a positive mathematical edge over time.</p>
+</article>
+
+<%- include('partials/footer') %>

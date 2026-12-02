@@ -1,0 +1,76 @@
+<%- include('partials/header') %>
+
+<div class="tool-header">
+  <span class="badge"><%= tool.category %></span>
+  <h1><%= tool.title %></h1>
+  <p><%= tool.description %></p>
+</div>
+
+<div class="calc-wrapper">
+  <form id="pipCalcForm" class="calc-inputs">
+    <div class="form-group">
+      <label for="pipPairType">Pair Quote Type</label>
+      <select id="pipPairType" class="form-select">
+        <option value="usd_quote" selected>USD Quote Pair (EUR/USD, GBP/USD, AUD/USD)</option>
+        <option value="usd_base">USD Base Pair (USD/CAD, USD/CHF)</option>
+        <option value="jpy_quote">JPY Quote Pair (USD/JPY, EUR/JPY, GBP/JPY)</option>
+        <option value="gold">XAU/USD (Gold — $0.01 = 1 Pip)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="pipLotSize">Position Size (Lots)</label>
+      <input type="number" id="pipLotSize" value="1.00" step="0.01" min="0.01" required />
+    </div>
+    <div class="form-group">
+      <label for="pipRate">Current Exchange Rate (Needed for USD Base & JPY Pairs)</label>
+      <input type="number" id="pipRate" value="1.0850" step="0.0001" min="0.0001" required />
+    </div>
+    <div class="form-group">
+      <label for="pipCount">Target / Stop-Loss Pips (Optional)</label>
+      <input type="number" id="pipCount" value="25" step="0.1" min="0" required />
+    </div>
+  </form>
+
+  <div class="calc-results">
+    <div class="result-primary">
+      <span class="result-label">Value Per Pip (USD)</span>
+      <strong id="resPipVal" class="result-value">$10.00</strong>
+    </div>
+    <div class="result-grid">
+      <div class="stat-box">
+        <span>Total Units</span>
+        <strong id="resPipUnits">100,000</strong>
+      </div>
+      <div class="stat-box">
+        <span>Total Value for Pips</span>
+        <strong id="resPipTotal">$250.00</strong>
+      </div>
+      <div class="stat-box">
+        <span>Standard Lot (1.0)</span>
+        <strong id="resStdLot">$10.00 / pip</strong>
+      </div>
+      <div class="stat-box">
+        <span>Micro Lot (0.01)</span>
+        <strong id="resMicroLot">$0.10 / pip</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-slot" aria-label="Advertisement">
+  <span>Ad Placement (Responsive Display)</span>
+</div>
+
+<article class="seo-content">
+  <h2>How Forex Pip Value Is Calculated</h2>
+  <p>A <strong>pip</strong> (percentage in point) is the standard unit of price movement in forex trading—typically the fourth decimal place (<code>0.0001</code>) for most currency pairs, and the second decimal place (<code>0.01</code>) for Japanese Yen pairs.</p>
+  <pre class="formula-box">Pip Value = (One Pip ÷ Exchange Rate) × Lot Size in Units</pre>
+  <h3>Standard Forex Lot Sizes</h3>
+  <ul>
+    <li><strong>Standard Lot (1.00):</strong> 100,000 base currency units (~$10 per pip on EUR/USD).</li>
+    <li><strong>Mini Lot (0.10):</strong> 10,000 base currency units (~$1 per pip on EUR/USD).</li>
+    <li><strong>Micro Lot (0.01):</strong> 1,000 base currency units (~$0.10 per pip on EUR/USD).</li>
+  </ul>
+</article>
+
+<%- include('partials/footer') %>

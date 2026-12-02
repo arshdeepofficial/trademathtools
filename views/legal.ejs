@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+
+<article class="seo-content legal-page">
+  <span class="badge">Glent Global Enterprises</span>
+  <h1 style="margin-top: 10px;"><%= page.title %></h1>
+
+  <% if (page.type === 'about') { %>
+    <p><strong>TradeMathTools.com</strong> is a financial utility product developed and operated by <strong>Glent Global Enterprises</strong>. We build fast, browser-based mathematical calculators for stock, options, forex, and futures traders.</p>
+    <p>Our mission is to make institutional-grade risk management formulas instant, transparent, and accessible without paywalls or mandatory signups. Explore more software products from <a href="https://www.writeyouremail.com/glent" target="_blank" rel="noopener" style="color: var(--ios-blue);">Glent Global Enterprises</a>.</p>
+  <% } else if (page.type === 'disclaimer') { %>
+    <p>All calculators, formulas, and educational articles on <strong>TradeMathTools.com</strong> (a product of <strong>Glent Global Enterprises</strong>) are provided strictly for informational and educational purposes. Nothing on this website constitutes financial, investment, tax, or trading advice. Trading involves substantial risk of loss; always verify calculations independently before placing live orders.</p>
+  <% } else if (page.type === 'privacy') { %>
+    <p><strong>TradeMathTools.com</strong>, operated by <strong>Glent Global Enterprises</strong>, does not require account registration and does not store your trade inputs on our servers. Optional user presets (such as default account balance and risk percentage) are saved strictly inside your browser's <code>localStorage</code>.</p>
+    <p><strong>Third-Party Advertising & Cookies:</strong> We use third-party advertising networks (such as Google AdSense) to serve ads when you visit our website. These companies may use cookies and web beacons to serve ads based on prior visits to this or other websites. You may opt out of personalized advertising by visiting Google's Ads Settings.</p>
+  <% } else if (page.type === 'contact') { %>
+    <p><strong>TradeMathTools.com</strong> is a product of <strong>Glent Global Enterprises</strong>.</p>
+    <p>Have a suggestion for a new trading calculator, partnership inquiry, or bug report? Reach out to our team at: <strong>support@trademathtools.com</strong></p>
+  <% } %>
+</article>
+
+<%- include('partials/footer') %>

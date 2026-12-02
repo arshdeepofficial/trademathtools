@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+
+<div class="tool-header">
+  <span class="badge"><%= tool.category %></span>
+  <h1><%= tool.title %></h1>
+  <p><%= tool.description %></p>
+</div>
+
+<div class="calc-wrapper">
+  <form id="fibCalcForm" class="calc-inputs">
+    <div class="form-group">
+      <label for="fibTrend">Trend Direction</label>
+      <select id="fibTrend" name="trend" class="form-select">
+        <option value="up">Uptrend (Swing Low → Swing High)</option>
+        <option value="down">Downtrend (Swing High → Swing Low)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="fibHigh">Swing High Price ($)</label>
+      <input type="number" id="fibHigh" name="high" value="220.00" step="any" required />
+    </div>
+    <div class="form-group">
+      <label for="fibLow">Swing Low Price ($)</label>
+      <input type="number" id="fibLow" name="low" value="180.00" step="any" required />
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn-secondary share-setup-btn">🔗 Copy Setup Link</button>
+      <span class="muted share-feedback"></span>
+    </div>
+  </form>
+
+  <div class="calc-results">
+    <div class="result-primary">
+      <span class="result-label">Golden Ratio Retracement (61.8%)</span>
+      <strong id="resFib618" class="result-value">$195.28</strong>
+    </div>
+    <div class="result-grid">
+      <div class="stat-box">
+        <span>38.2% Pullback</span>
+        <strong id="resFib382">$204.72</strong>
+      </div>
+      <div class="stat-box">
+        <span>50.0% Equilibrium</span>
+        <strong id="resFib500">$200.00</strong>
+      </div>
+      <div class="stat-box">
+        <span>78.6% Deep Retracement</span>
+        <strong id="resFib786">$188.56</strong>
+      </div>
+      <div class="stat-box">
+        <span>161.8% Golden Extension</span>
+        <strong id="resFib1618">$244.72</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-slot" aria-label="Advertisement">
+  <span>Ad Placement (728×90 / Responsive Display)</span>
+</div>
+
+<article class="seo-content">
+  <h2>Fibonacci Retracement & Extension Formulas</h2>
+  <pre class="formula-box">Uptrend Retracement = High − [ (High − Low) × Fib Ratio ]
+Downtrend Retracement = Low + [ (High − Low) × Fib Ratio ]</pre>
+</article>
+
+<%- include('partials/footer') %>

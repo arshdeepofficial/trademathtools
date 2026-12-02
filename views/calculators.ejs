@@ -1,0 +1,112 @@
+<%- include('partials/header') %>
+
+<%
+  const iconMap = {
+    'position-size-calculator':     { symbol: '⚖️', grad: 'grad-emerald', formula: 'Risk $ ÷ Stop Dist' },
+    'risk-reward-calculator':       { symbol: '🎯', grad: 'grad-blue',    formula: 'Reward ÷ Risk' },
+    'drawdown-recovery-calculator': { symbol: '🛡️', grad: 'grad-orange',  formula: 'DD% ÷ (100 − DD%)' },
+    'pip-value-calculator':         { symbol: '💱', grad: 'grad-indigo',  formula: '(Pip ÷ Rate) × Lots' },
+    'compound-growth-calculator':   { symbol: '📈', grad: 'grad-teal',    formula: 'P × (1 + r)ⁿ' },
+    'pivot-point-calculator':       { symbol: '📊', grad: 'grad-blue',    formula: '(H + L + C) ÷ 3' }
+  };
+%>
+
+<section class="glent-hero" style="padding-bottom: 24px;">
+  <div class="glent-division-pill">
+    <span>🧮</span>
+    <span>QUANTITATIVE CALCULATOR SUITE</span>
+  </div>
+  <h1>All Trading Calculators</h1>
+  <p class="hero-sub">Zero-latency browser calculators for position sizing, strategy expectancy, forex pip valuation, compounding, and intraday technical levels.</p>
+
+  <div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px;">
+    <input
+      type="search"
+      id="calcSearchInput"
+      placeholder="Search calculators (e.g. Position Size, Forex Pip, Drawdown, Pivot)..."
+      style="width: 100%; padding: 13px 16px; background: var(--surface-1); border: 1px solid var(--border-strong); border-radius: 12px; color: #ffffff; font-size: 0.95rem;"
+    />
+
+    <div class="ios-segmented" role="tablist" aria-label="Filter Calculators">
+      <button type="button" class="seg-btn active" data-cfilter="all">ALL (<%= tools.length %>)</button>
+      <button type="button" class="seg-btn" data-cfilter="Risk Management">RISK</button>
+      <button type="button" class="seg-btn" data-cfilter="Strategy Math">STRATEGY</button>
+      <button type="button" class="seg-btn" data-cfilter="Forex & CFDs">FOREX</button>
+      <button type="button" class="seg-btn" data-cfilter="Account Growth">GROWTH</button>
+      <button type="button" class="seg-btn" data-cfilter="Technical Levels">LEVELS</button>
+    </div>
+  </div>
+</section>
+
+<div class="ad-slot" aria-label="Advertisement">
+  <span>Ad Placement (728×90 / Responsive Display)</span>
+</div>
+
+<section class="ios-grid" id="allCalcsGrid">
+  <% tools.forEach(tool => {
+    const meta = iconMap[tool.slug] || { symbol: '📊', grad: 'grad-emerald', formula: 'Live Math' };
+  %>
+    <a
+      href="/<%= tool.slug %>"
+      class="ios-app-card calc-card"
+      data-ccat="<%= tool.category %>"
+      data-search="<%= (tool.title + ' ' + tool.description + ' ' + tool.category).toLowerCase() %>"
+    >
+      <div class="app-card-top">
+        <div class="ios-squircle <%= meta.grad %>"><%= meta.symbol %></div>
+        <span class="ios-chevron">↗</span>
+      </div>
+      <div class="app-card-body">
+        <span class="ios-cat-label"><%= tool.category %></span>
+        <h2><%= tool.title %></h2>
+        <p><%= tool.description %></p>
+      </div>
+      <div class="app-card-footer">
+        <code class="ios-formula-chip"><%= meta.formula %></code>
+        <span class="ios-open-text">LAUNCH</span>
+      </div>
+    </a>
+  <% }) %>
+</section>
+
+<p id="noCalcsMsg" class="muted" style="display: none; text-align: center; padding: 32px 0;">
+  No matching calculators found. Try clearing your search filter.
+</p>
+
+<script>
+  (() => {
+    let activeCat = 'all';
+    const searchInput = document.getElementById('calcSearchInput');
+    const cards = document.querySelectorAll('.calc-card');
+    const emptyMsg = document.getElementById('noCalcsMsg');
+
+    const applyFilters = () => {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let shown = 0;
+
+      cards.forEach((card) => {
+        const catMatch = activeCat === 'all' || card.dataset.ccat === activeCat ||
+          (activeCat === 'Risk Management' && card.dataset.ccat === 'Account Protection');
+        const textMatch = !q || card.dataset.search.includes(q);
+        const visible = catMatch && textMatch;
+        card.style.display = visible ? 'flex' : 'none';
+        if (visible) shown++;
+      });
+
+      if (emptyMsg) emptyMsg.style.display = shown === 0 ? 'block' : 'none';
+    };
+
+    document.querySelectorAll('[data-cfilter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cfilter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cfilter;
+        applyFilters();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilters);
+  })();
+</script>
+
+<%- include('partials/footer') %>

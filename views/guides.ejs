@@ -1,0 +1,153 @@
+<%- include('partials/header') %>
+
+<% if (activeGuide) { %>
+  <div class="tool-header">
+    <a href="/guides" class="glent-division-pill" style="text-decoration:none;">← ALL FORMULA GUIDES</a>
+    <div style="margin-top: 10px;">
+      <span class="badge"><%= activeGuide.category %> • <%= activeGuide.readTime %></span>
+    </div>
+    <h1><%= activeGuide.title %></h1>
+    <p><%= activeGuide.summary %></p>
+  </div>
+
+  <!-- AdSense Safe Pre-sized Display Slot -->
+  <div class="ad-slot" aria-label="Advertisement">
+    <span>Ad Placement (728×90 / Responsive Display)</span>
+  </div>
+
+  <article class="seo-content">
+    <%- activeGuide.contentHtml %>
+
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border-hairline); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <a href="/<%= activeGuide.relatedToolSlug %>" class="glent-cta-pill">
+        OPEN RELATED CALCULATOR ↗
+      </a>
+      <a href="/guides" class="btn-secondary" style="text-decoration: none;">
+        ← Back to All Guides
+      </a>
+    </div>
+  </article>
+
+  <!-- Related Guides Section (Boosts Internal Linking & Pageviews/Session) -->
+  <section class="ios-section">
+    <h3 class="ios-section-title">MORE QUANTITATIVE GUIDES</h3>
+    <div class="ios-grid">
+      <% guides.filter(g => g.slug !== activeGuide.slug).slice(0, 3).forEach(g => { %>
+        <a href="/guides/<%= g.slug %>" class="ios-app-card">
+          <div class="app-card-top">
+            <div class="ios-squircle grad-indigo">📘</div>
+            <span class="ios-chevron">↗</span>
+          </div>
+          <div class="app-card-body">
+            <span class="ios-cat-label"><%= g.readTime %> • <%= g.category %></span>
+            <h2><%= g.title %></h2>
+            <p><%= g.summary %></p>
+          </div>
+          <div class="app-card-footer">
+            <code class="ios-formula-chip"><%= g.formulaTag %></code>
+            <span class="ios-open-text">READ</span>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+
+<% } else { %>
+  <section class="glent-hero" style="padding-bottom: 24px;">
+    <div class="glent-division-pill">
+      <span>📘</span>
+      <span>QUANTITATIVE RESEARCH & GLOSSARY</span>
+    </div>
+    <h1>Trading Math & Formula Guides</h1>
+    <p class="hero-sub">Institutional risk formulas, statistical edge diagnostics, and trading definitions explained with worked numerical examples.</p>
+
+    <!-- Instant Search + Category Filter Controls -->
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px;">
+      <input
+        type="search"
+        id="guideSearchInput"
+        placeholder="Search formulas or terms (e.g. Kelly, Sharpe, Drawdown, Pip, ATR)..."
+        style="width: 100%; padding: 13px 16px; background: var(--surface-1); border: 1px solid var(--border-strong); border-radius: 12px; color: #ffffff; font-size: 0.95rem;"
+      />
+
+      <div class="ios-segmented" role="tablist" aria-label="Filter Guides">
+        <button type="button" class="seg-btn active" data-gfilter="all">ALL (<%= guides.length %>)</button>
+        <button type="button" class="seg-btn" data-gfilter="Position Sizing">SIZING</button>
+        <button type="button" class="seg-btn" data-gfilter="Performance Metrics">METRICS</button>
+        <button type="button" class="seg-btn" data-gfilter="Edge Validation">EDGE</button>
+        <button type="button" class="seg-btn" data-gfilter="Risk Control">RISK</button>
+        <button type="button" class="seg-btn" data-gfilter="Trading Glossary">GLOSSARY</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot" aria-label="Advertisement">
+    <span>Ad Placement (728×90 / Responsive Display)</span>
+  </div>
+
+  <section class="ios-grid" id="guidesGrid">
+    <% guides.forEach(g => { %>
+      <a
+        href="/guides/<%= g.slug %>"
+        class="ios-app-card guide-card"
+        data-gcat="<%= g.category %>"
+        data-search="<%= (g.title + ' ' + g.summary + ' ' + g.category + ' ' + g.formulaTag).toLowerCase() %>"
+      >
+        <div class="app-card-top">
+          <div class="ios-squircle grad-indigo">📐</div>
+          <span class="ios-chevron">↗</span>
+        </div>
+        <div class="app-card-body">
+          <span class="ios-cat-label"><%= g.readTime %> • <%= g.category %></span>
+          <h2><%= g.title %></h2>
+          <p><%= g.summary %></p>
+        </div>
+        <div class="app-card-footer">
+          <code class="ios-formula-chip"><%= g.formulaTag %></code>
+          <span class="ios-open-text">READ</span>
+        </div>
+      </a>
+    <% }) %>
+  </section>
+
+  <p id="noGuidesMsg" class="muted" style="display: none; text-align: center; padding: 32px 0;">
+    No matching guides found. Try clearing your search filter.
+  </p>
+
+  <script>
+    (() => {
+      let activeCategory = 'all';
+      const searchInput = document.getElementById('guideSearchInput');
+      const cards = document.querySelectorAll('.guide-card');
+      const emptyMsg = document.getElementById('noGuidesMsg');
+
+      const applyFilters = () => {
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const catMatch = activeCategory === 'all' || card.dataset.gcat === activeCategory;
+          const textMatch = !query || card.dataset.search.includes(query);
+          const show = catMatch && textMatch;
+          card.style.display = show ? 'flex' : 'none';
+          if (show) visibleCount++;
+        });
+
+        if (emptyMsg) emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+      };
+
+      document.querySelectorAll('[data-gfilter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-gfilter]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCategory = btn.dataset.gfilter;
+          applyFilters();
+        });
+      });
+
+      searchInput?.addEventListener('input', applyFilters);
+    })();
+  </script>
+<% } %>
+
+<%- include('partials/footer') %>

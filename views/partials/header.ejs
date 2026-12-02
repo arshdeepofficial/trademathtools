@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= metaTitle %></title>
+  <meta name="description" content="<%= metaDescription %>" />
+  <link rel="canonical" href="<%= domain %><%= currentPath %>" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TradeMathTools",
+    "url": "https://trademathtools.com",
+    "applicationCategory": "FinanceApplication",
+    "creator": {
+      "@type": "Organization",
+      "name": "Glent Global Enterprises",
+      "url": "https://www.writeyouremail.com/glent"
+    }
+  }
+  </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <!-- Structured FAQ Schema for Rich Search Snippets -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are TradeMathTools calculators free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. All 10 trading calculators and 16 quantitative formula guides on TradeMathTools.com (a Glent Global Enterprises product) are completely free with no registration required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I calculate exact trading position size?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply your account balance by your risk percentage to find maximum dollar risk, then divide by the dollar distance between your entry price and stop-loss price."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="glent-navbar">
+    <div class="container nav-flex">
+      <a href="/" class="brand">
+        <span class="glent-logo-box">G</span>
+        <span class="brand-stack">
+          <span class="brand-title">TRADEMATH TOOLS</span>
+          <span class="brand-sub">GLENT GLOBAL ENTERPRISES</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/" class="nav-item <%= currentPath === '/' ? 'active' : '' %>">OVERVIEW</a>
+
+        <div class="nav-dropdown">
+          <a href="/calculators" class="nav-item <%= currentPath === '/calculators' || tools.some(t => currentPath === '/' + t.slug) ? 'active' : '' %>">
+            CALCULATORS ▾
+          </a>
+          <div class="dropdown-menu">
+            <% tools.forEach(t => { %>
+              <a href="/<%= t.slug %>" class="dropdown-item <%= currentPath === '/' + t.slug ? 'active' : '' %>">
+                <span class="dd-title"><%= t.shortTitle %></span>
+                <span class="dd-cat"><%= t.category %></span>
+              </a>
+            <% }) %>
+            <a href="/calculators" class="dropdown-item" style="border-top: 1px solid var(--border-hairline); margin-top: 4px; padding-top: 10px;">
+              <span class="dd-title" style="color: var(--glent-blue);">View All Calculators</span>
+              <span class="dd-cat">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="/guides" class="nav-item <%= currentPath.startsWith('/guides') ? 'active' : '' %>">GUIDES</a>
+        <a href="/about" class="nav-item <%= currentPath === '/about' ? 'active' : '' %>">ABOUT</a>
+      </nav>
+
+      <a href="https://www.writeyouremail.com/glent" target="_blank" rel="noopener" class="glent-cta-pill">
+        GLENT ↗
+      </a>
+    </div>
+
+    <!-- Glent Global Telemetry Status Strip -->
+    <div class="telemetry-bar">
+      <div class="container telemetry-flex">
+        <span class="telemetry-live">
+          <span class="status-dot"></span>
+          TRADEMATH ENGINE: <strong>100% OPERATIONAL</strong>
+        </span>
+        <span class="telemetry-meta">PRECISION: <strong>IEEE-754 FLOAT</strong></span>
+        <span class="telemetry-meta hide-mobile">STORAGE: <strong>LOCAL DEVICE ONLY</strong></span>
+        <span class="telemetry-meta hide-mobile">DIVISION: <strong class="accent-blue">QUANTITATIVE UTILITIES</strong></span>
+      </div>
+    </div>
+  </header>
+  <main class="container">

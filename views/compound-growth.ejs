@@ -1,0 +1,82 @@
+<%- include('partials/header') %>
+
+<div class="tool-header">
+  <span class="badge"><%= tool.category %></span>
+  <h1><%= tool.title %></h1>
+  <p><%= tool.description %></p>
+</div>
+
+<div class="calc-wrapper">
+  <form id="compCalcForm" class="calc-inputs">
+    <div class="form-group">
+      <label for="cgStart">Starting Account Balance ($)</label>
+      <input type="number" id="cgStart" value="5000" step="any" min="1" required />
+    </div>
+    <div class="form-group">
+      <label for="cgRate">Gain Per Period (%)</label>
+      <input type="number" id="cgRate" value="5" step="0.1" min="-99" max="500" required />
+    </div>
+    <div class="form-group">
+      <label for="cgPeriods">Number of Periods (Weeks / Months)</label>
+      <input type="number" id="cgPeriods" value="12" step="1" min="1" max="120" required />
+    </div>
+    <div class="form-group">
+      <label for="cgContribution">Additional Deposit Per Period ($)</label>
+      <input type="number" id="cgContribution" value="0" step="any" min="0" required />
+    </div>
+  </form>
+
+  <div class="calc-results">
+    <div class="result-primary">
+      <span class="result-label">Projected Ending Balance</span>
+      <strong id="resCgEnd" class="result-value">$8,979.28</strong>
+    </div>
+    <div class="result-grid">
+      <div class="stat-box">
+        <span>Total Net Profit</span>
+        <strong id="resCgProfit">$3,979.28</strong>
+      </div>
+      <div class="stat-box">
+        <span>Total Return (%)</span>
+        <strong id="resCgTotalPct">+79.59%</strong>
+      </div>
+      <div class="stat-box">
+        <span>Total Principal & Deposits</span>
+        <strong id="resCgPrincipal">$5,000.00</strong>
+      </div>
+      <div class="stat-box">
+        <span>Final Period Gain</span>
+        <strong id="resCgLastGain">$427.58</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-slot" aria-label="Advertisement">
+  <span>Ad Placement (Responsive Display)</span>
+</div>
+
+<article class="seo-content">
+  <h2>Period-by-Period Growth Breakdown</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Period</th>
+          <th>Starting Balance</th>
+          <th>Period Gain</th>
+          <th>Deposit</th>
+          <th>Ending Balance</th>
+        </tr>
+      </thead>
+      <tbody id="cgTableBody"></tbody>
+    </table>
+  </div>
+
+  <h2 style="margin-top: 24px;">The Mathematics of Trading Compounding</h2>
+  <p>Compounding occurs when you reinvest trading profits so your position size scales proportionally with your growing equity:</p>
+  <pre class="formula-box">Ending Balance = Starting Balance × (1 + Growth Rate) ^ Periods</pre>
+  <p>Even modest, consistent gains—such as <strong>4% to 6% per month</strong> with strict drawdown control—outperform erratic high-risk trading over a 12-to-24 month horizon.</p>
+</article>
+
+<%- include('partials/footer') %>

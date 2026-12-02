@@ -1,0 +1,54 @@
+<%- include('partials/header') %>
+
+<div class="tool-header">
+  <span class="badge"><%= tool.category %></span>
+  <h1><%= tool.title %></h1>
+  <p><%= tool.description %></p>
+</div>
+
+<div class="calc-wrapper">
+  <form id="ddCalcForm" class="calc-inputs">
+    <div class="form-group">
+      <label for="ddStart">Peak Account Balance ($)</label>
+      <input type="number" id="ddStart" value="10000" step="any" min="1" required />
+    </div>
+    <div class="form-group">
+      <label for="ddLossPct">Drawdown Percentage (%)</label>
+      <input type="number" id="ddLossPct" value="25" step="0.5" min="0.1" max="99.9" required />
+    </div>
+  </form>
+
+  <div class="calc-results">
+    <div class="result-primary">
+      <span class="result-label">Gain Required to Recover</span>
+      <strong id="resRecoveryPct" class="result-value">+33.33%</strong>
+    </div>
+    <div class="result-grid">
+      <div class="stat-box">
+        <span>Remaining Balance</span>
+        <strong id="resRemaining">$7,500.00</strong>
+      </div>
+      <div class="stat-box">
+        <span>Dollar Loss to Recover</span>
+        <strong id="resDollarLoss">$2,500.00</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-slot" aria-label="Advertisement">
+  <span>Ad Placement (Responsive Display)</span>
+</div>
+
+<article class="seo-content">
+  <h2>Why Drawdowns Are Asymmetric</h2>
+  <p>Losses hurt a portfolio disproportionately because your remaining capital base shrinks after every losing streak:</p>
+  <pre class="formula-box">Required Recovery % = [ Drawdown % ÷ (100 − Drawdown %) ] × 100</pre>
+  <ul>
+    <li><strong>10% Drawdown</strong> requires an <strong>11.1%</strong> gain to break even.</li>
+    <li><strong>25% Drawdown</strong> requires a <strong>33.3%</strong> gain to break even.</li>
+    <li><strong>50% Drawdown</strong> requires a <strong>100.0%</strong> gain to break even.</li>
+  </ul>
+</article>
+
+<%- include('partials/footer') %>
